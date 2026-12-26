@@ -250,3 +250,66 @@ footer{position:relative;z-index:1;color:#77827a;font-size:.68rem;text-align:cen
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Dark shop-floor theme */
+:root {
+  color-scheme: dark;
+  --ink:#e5eee8; --ink-soft:#b0beb5; --ink-mute:#829188;
+  --void:#101713; --field:#18221c; --field-2:#1d2922; --field-3:#26342b;
+  --line:#34443a; --line-strong:#4b6052;
+  --green:#2ce27f; --green-2:#16b866; --green-3:#1b3a29;
+  --gold:#e2b45f; --blue:#79b9d8; --red:#f08076;
+  --shadow:0 3px 16px rgba(0,0,0,.22);
+}
+html,body,.panel-shell {background:var(--void);color:var(--ink)}
+::selection{background:#1c7044;color:#fff}
+:focus-visible{outline-color:rgba(44,226,127,.42)}
+.shell-top{background:#0b110d;color:#e5eee8;border-bottom-color:var(--green)}
+.brand-mark img{background:#18221c}
+.brand-kicker,.top-meta{color:#aab8af}
+.config-chip,.user-chip,.nav-chip,.back-btn{background:#17221b;border-color:#34483a;color:#dce8df}
+.nav-chip:hover,.back-btn:hover{background:#26372c;border-color:#52735c}
+.nav-chip.is-hot,.back-btn.is-hot{background:#12663d;border-color:#2ce27f;color:#fff}
+.hero-copy,.hero-card,.rail,.viewport-card,.recipe-card,.archive-panel,.picker-card,
+.panel-content,.modal-content{background:#18221c;color:var(--ink);border-color:var(--line)}
+.hero-copy{border-left-color:var(--green)}
+.hero-copy::after{color:rgba(220,240,226,.035)}
+.hero-copy p,.panel-copy,.drop-zone-subtext,.empty-state,.history-sub,.mode-hint,.instruction{color:var(--ink-soft)}
+.quick-note,.generate-card,.drop-zone,.mode-toggle,.stock-size-display,.check-card,
+#canvas-container,#dxf-setup-container,.mode-selector,.instruction{background:#1d2922;color:var(--ink);border-color:var(--line)}
+.drop-zone{border-color:#52685a}
+.drop-zone:hover,.drop-zone.drag-over,.pick-row:hover{background:#20372a;border-color:var(--green)}
+.big-link.secondary,.secondary,button.secondary,#downloadBtn,.btn-secondary,.icon-button,.mode-button,.playback-button,
+.file-loaded-card,.part-option,.job-card,.pick-row,.scrubber-container,.playback-controls,.controls,
+.stats>div,.stat,.meta-item,.param-group input:not([type=checkbox]),.param-group select,
+.picker-search input,input[type=search],input[type=text],input[type=number],select,textarea,
+.speed-select{background:#111a14;color:var(--ink);border-color:var(--line-strong)}
+.big-link.secondary:hover,.secondary:hover,button.secondary:hover,#downloadBtn:hover,.btn-secondary:hover,
+.icon-button:hover,.mode-button:hover,.playback-button:hover{background:#26372c;color:#fff;border-color:#5c8067}
+.mode-button.active{background:#0d1710;border-color:var(--green);color:var(--green)}
+.param-group label:not(.toggle-switch),.stock-size-label,.setup-label,.controls-label,
+.check-card label,.toggle-text{color:var(--ink-soft)}
+.param-group input[readonly]{background:#202c24;color:#aab8af}
+.param-group input:focus,.param-group select:focus,.picker-search input:focus{border-color:var(--green);outline:2px solid rgba(44,226,127,.16)}
+.param-group input::placeholder,input::placeholder,textarea::placeholder{color:#78877d}
+.toggle-slider{background:#46564b}
+.toggle-switch input:checked+.toggle-slider{background:var(--green-2)}
+.info-message,.alert.info{background:#192d36;color:#a9d3e8;border-color:#315466}
+.warning-message{background:#332b1b;color:#f0cd8c;border-color:#65502c}
+.alert.error,.picker-alert{background:#351f1d;color:#ffc0b9;border-color:#70413b}
+.results{background:#172c20;border-color:#356447}
+.results-title{color:#8ce6aa}
+.console-output{background:#080d0a;color:#c5dfce}
+.spinner{border-color:#34443a;border-top-color:var(--green)}
+.part-option.selected,.picker-step.is-active{background:#1b3424;border-color:#3b8958;color:var(--ink)}
+.part-badge{background:#1d3b29;color:#8ce6aa}
+.job-card{box-shadow:none}
+.job-name,.meta-value,.stat-value,.history-title,.picker-title,.panel-title,.panel-logo-text{color:var(--ink)}
+.badge-onshape{background:#1a303b;color:#8dc8e5}
+.badge-manual{background:#26312a;color:#c0cbc3}
+footer{color:#78877d;border-color:#2a382f}
+.modal-overlay{background:rgba(0,0,0,.78)}
+.pick-action,.open-link:hover,.upload-different a{color:var(--green)}
+.crumbs a,.crumbs span{background:#17221b;border-color:var(--line);color:var(--ink-soft)}
+.crumbs span{background:#1b3424;border-color:#3b8958;color:var(--ink)}
+@media(prefers-color-scheme:light){:root{color-scheme:dark}}
