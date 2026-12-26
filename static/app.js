@@ -106,6 +106,7 @@ const DEFAULT_SETTINGS = {
     thickness: '0.25',
     tabSpacing: '6.0',
     tabsEnabled: false,
+    pauseBeforePerimeter: false,
     optionalStopAfterHoles: true,
     tubeHeight: '2.0',
     squareEnd: true,
@@ -126,6 +127,7 @@ function saveSettings() {
         thickness: document.getElementById('thickness').value,
         tabSpacing: document.getElementById('tabSpacing').value,
         tabsEnabled: document.getElementById('tabsEnabled').checked,
+        pauseBeforePerimeter: document.getElementById('pauseBeforePerimeter')?.checked || false,
         optionalStopAfterHoles: document.getElementById('optionalStopAfterHoles')?.checked || false,
         tubeHeight: document.getElementById('tubeHeight').value,
         use25d: document.getElementById('use25d').checked,
@@ -179,6 +181,11 @@ function loadSettings() {
             tabsEnabledEl.checked = settings.tabsEnabled !== undefined ? settings.tabsEnabled : DEFAULT_SETTINGS.tabsEnabled;
             updateToggleLabel(tabsEnabledEl);
         }
+        const pauseBeforePerimeterEl = document.getElementById('pauseBeforePerimeter');
+        if (pauseBeforePerimeterEl) {
+            pauseBeforePerimeterEl.checked = settings.pauseBeforePerimeter !== undefined ? settings.pauseBeforePerimeter : DEFAULT_SETTINGS.pauseBeforePerimeter;
+            updateToggleLabel(pauseBeforePerimeterEl);
+        }
         document.getElementById('tubeHeight').value = settings.tubeHeight || DEFAULT_SETTINGS.tubeHeight;
         document.getElementById('squareEnd').checked = settings.squareEnd !== undefined ? settings.squareEnd : DEFAULT_SETTINGS.squareEnd;
         document.getElementById('cutToLength').checked = settings.cutToLength !== undefined ? settings.cutToLength : DEFAULT_SETTINGS.cutToLength;
@@ -217,14 +224,14 @@ function loadSettings() {
  * Attach event listeners to form elements to auto-save on change
  */
 function setupSettingsAutoSave() {
-    const fields = ['material', 'thickness', 'tabsEnabled', 'tabSpacing', 'optionalStopAfterHoles', 'tubeHeight', 'squareEnd', 'cutToLength', 'toolDiameter', 'use25d'];
+    const fields = ['material', 'thickness', 'tabsEnabled', 'tabSpacing', 'pauseBeforePerimeter', 'optionalStopAfterHoles', 'tubeHeight', 'squareEnd', 'cutToLength', 'toolDiameter', 'use25d'];
 
     fields.forEach(fieldId => {
         const element = document.getElementById(fieldId);
         if (element) {
             const eventType = element.type === 'checkbox' ? 'change' : 'input';
             element.addEventListener(eventType, () => {
-                if (fieldId === 'tabsEnabled' || fieldId === 'optionalStopAfterHoles') {
+                if (fieldId === 'tabsEnabled' || fieldId === 'pauseBeforePerimeter' || fieldId === 'optionalStopAfterHoles') {
                     updateToggleLabel(element);
                 }
                 saveSettings();
@@ -246,6 +253,7 @@ function updateToggleLabel(toggleElement) {
 
 function updateTabsToggleLabel() {
     updateToggleLabel(document.getElementById('tabsEnabled'));
+    updateToggleLabel(document.getElementById('pauseBeforePerimeter'));
 }
 
 /**
@@ -630,6 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 formData.append('thickness', document.getElementById('thickness').value);
                 formData.append('tab_spacing', document.getElementById('tabSpacing').value);
                 formData.append('tabs_enabled', document.getElementById('tabsEnabled').checked ? '1' : '0');
+                formData.append('pause_before_perimeter', document.getElementById('pauseBeforePerimeter')?.checked ? '1' : '0');
                 formData.append('optional_stop_after_holes', document.getElementById('optionalStopAfterHoles')?.checked ? '1' : '0');
             }
             const generationRotation = ((Number(appState.rotationAngle) % 360) + 360) % 360;

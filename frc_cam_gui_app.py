@@ -89,6 +89,7 @@ def process_standard_dxf_file(
     use_25d,
     tab_spacing,
     tabs_enabled,
+    pause_before_perimeter,
     optional_stop_after_holes,
     team_config,
     user_name,
@@ -110,6 +111,7 @@ def process_standard_dxf_file(
 
     pp.tab_spacing = tab_spacing
     pp.tabs_enabled = tabs_enabled
+    pp.pause_before_perimeter = pause_before_perimeter
     pp.optional_stop_after_holes = optional_stop_after_holes
     pp.load_dxf(input_path)
     pp.transform_coordinates(origin_corner, rotation)
@@ -724,6 +726,7 @@ def process_file():
             # Standard mode parameters
             tab_spacing = float(request.form.get('tab_spacing', 6.0))
             tabs_enabled = request.form.get('tabs_enabled', '1') == '1'
+            pause_before_perimeter = request.form.get('pause_before_perimeter', '0') == '1'
             optional_stop_after_holes = request.form.get('optional_stop_after_holes', '0') == '1'
 
         # Save uploaded file
@@ -864,6 +867,7 @@ def process_file():
                             use_25d=use_25d,
                                             tab_spacing=tab_spacing,
                             tabs_enabled=tabs_enabled,
+                            pause_before_perimeter=pause_before_perimeter,
                             optional_stop_after_holes=optional_stop_after_holes,
                             team_config=team_config,
                             user_name=user_name,
@@ -940,6 +944,7 @@ def process_file():
 
                     pp.tab_spacing = tab_spacing
                     pp.tabs_enabled = tabs_enabled
+                    pp.pause_before_perimeter = pause_before_perimeter
                     pp.optional_stop_after_holes = optional_stop_after_holes
                     pp.load_dxf(input_path)
                     pp.transform_coordinates(origin_corner, rotation)

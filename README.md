@@ -72,6 +72,7 @@ The goal is simple: make it easier for the whole team to go from CAD to router-r
 - Supports common screw holes, bearing holes, and custom sizes.
 - Helical entry and spiral clearing where applicable.
 - Smart perimeter cutting for flat plates.
+- Optional screw-fixturing pause: after interior features, retract and park the spindle, stop it, and wait for Cycle Start before cutting the perimeter.
 - Designed for student-friendly workflow, not enterprise CAM wizardry.
 
 ### Auto-nesting
@@ -127,6 +128,8 @@ If Onshape import fails because of permissions, make sure the logged-in user can
 5. Preview the setup.
 6. Preview G-code.
 7. Generate the NC file.
+
+For screw fixturing, enable **Pause for screw fixturing** under Advanced. The program completes the interior cuts, parks and stops the spindle, then pauses with instructions to fasten the plate to the spoilboard. Press Cycle Start after fastening; the spindle restarts and the perimeter cut continues.
 
 Manual upload is the emergency exit when the Onshape import is unavailable.
 
